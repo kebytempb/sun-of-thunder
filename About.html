@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | St. Angel's Academy</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+         body {
+            scroll-behavior: smooth;
+        }
+        .display-font {
+            font-family: 'Fredoka', sans-serif;
+        }
+        
+        /* Desktop Navigation Styles */
+        .nav-link {
+            color: #003399;
+            font-weight: 700;
+            font-size: 0.95rem;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .nav-link:hover {
+            color: #dc2626;
+        }
+
+        .dropdown-group { position: relative; }
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: white;
+            min-width: 200px;
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            padding: 12px 0;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: all 0.2s ease;
+            z-index: 100;
+            border: 1px solid #f1f5f9;
+        }
+        .dropdown-group:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        .dropdown-item {
+            display: block;
+            padding: 8px 20px;
+            color: #475569;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .header-border {
+            border-bottom: 1px solid #e5e7eb;
+            margin-top: 1rem;
+        }
+
+        /* Full Screen Mobile Menu (Matches image_7e613b, image_7e6067) */
+        #mobile-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #1a1a1a; /* Dark charcoal like reference */
+            z-index: 9999;
+            display: none; /* Controlled by JS */
+            flex-direction: column;
+            color: white;
+            overflow: hidden;
+        }
+
+        .mobile-nav-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .menu-pane {
+            min-width: 100%;
+            height: 100%;
+            padding: 2rem 1.5rem;
+            overflow-y: auto;
+        }
+
+        .mobile-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 0;
+            border-bottom: 1px solid #333;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-size: 1.1rem;
+            color: #ffffff;
+            cursor: pointer;
+        }
+
+        .mobile-sub-item {
+            display: block;
+            padding: 1.25rem 0;
+            border-bottom: 1px solid #333;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.95rem;
+            color: #cccccc;
+        }
+
+        .back-btn {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding-bottom: 2rem;
+            cursor: pointer;
+            color: #888;
+        }
+
+        /* Hamburger lines (Image 7f584a) */
+        .hamburger-line {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background-color: #000;
+            margin: 4px 0;
+        }
+
+        .btn-hover {
+            transition: all 0.3s ease;
+        }
+        .btn-hover:hover {
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans text-gray-800">
+<section class="bg-white pt-6 pb-2 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-end">
+                <div class="flex flex-col mb-4 md:mb-0">
+                    <div class="flex items-center gap-3 mb-1"></div>
+                    <h1 class="text-[1.1rem] text-slate-800 font-extrabold text-10xl md:text-3xl bg-white">Sainagel School</h1>
+                </div>
+                
+                <nav class="hidden md:flex space-x-8 pb-1">
+                    <a href="index.html" class="nav-link">Home</a>
+
+                        <div class="dropdown-group">
+                        <button class="nav-link">About Us <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></button>
+                        <div class="dropdown-menu">
+                            <a href="About.html" class="dropdown-item">About the school</a>
+                            <a href="#" class="dropdown-item">Our Facilities</a>
+                        </div>
+                        </div>
+
+                        <div class="dropdown-group">
+                        <button class="nav-link">Admissions <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></button>
+                        <div class="dropdown-menu">
+                            <a href="Process.html" class="dropdown-item">Admission Process</a>
+                            <a href="Admission.html" class="dropdown-item">Apply to Sainagel</a>
+                        </div>
+                        </div>
+
+                        <div class="dropdown-group">
+                        <button class="nav-link">Academics <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></button>
+                        <div class="dropdown-menu">
+                            <a href="Fondation.html" class="dropdown-item">Foundation</a>
+                            <a href="Nursery.html" class="dropdown-item">Nursery</a>
+                            <a href="Primary.html" class="dropdown-item">Primary</a>
+                            <a href="Junior Secondary.html" class="dropdown-item">Secondary</a>
+                        </div>
+                    </div>
+                    <a href="Contact1.html" class="nav-link">Contact</a>
+                </nav>
+
+                <!-- Hamburger (Image 7f584a style) -->
+                <button class="md:hidden absolute right-6 top-10 p-2" id="open-btn">
+                    <span class="hamburger-line"></span>
+                    <span class="hamburger-line"></span>
+                    <span class="hamburger-line"></span>
+                </button>
+            </div>
+            <div class="header-border"></div>
+        </div>
+    </section>
+
+    <!-- FULL SCREEN MOBILE OVERLAY (The core request) -->
+     <section>
+    <div id="mobile-overlay">
+        <!-- Close button at the top right -->
+        <div class="flex justify-end p-8">
+            <button id="close-btn" class="text-white text-3xl">&times;</button>
+        </div>
+
+        <div class="mobile-nav-container" id="nav-slider">
+            <!-- Pane 1: Main Menu (Matches image_7e613b) -->
+            <div class="menu-pane" id="main-pane">
+                <div class="mobile-item">Home</div>
+                <div class="mobile-item" onclick="openSubMenu('about-pane')">About Us <span class="text-gray-500 font-light">›</span></div>
+                <div class="mobile-item" onclick="openSubMenu('admission-pane')">Admissions <span class="text-gray-500 font-light">›</span></div>
+                <div class="mobile-item" onclick="openSubMenu('academic-pane')">Academics <span class="text-gray-500 font-light">›</span></div>
+                <div class="mobile-item">Contact</div>
+            </div>
+
+            
+            <!-- Pane 2: About Us Sub-menu (Matches image_7e6067) -->
+            <div class="menu-pane" id="about-pane">
+                <div class="back-btn" onclick="backToMain()">
+                    <span class="text-2xl">‹</span>
+                </div>
+                <a href="About.html" class="mobile-sub-item">About the school</a>
+                <a href="#" class="mobile-sub-item">Our Facilities</a>
+            </div>
+
+            <!-- Pane 3: Admissions Sub-menu (Matches image_7e6067) -->
+            <div class="menu-pane" id="admission-pane">
+                <div class="back-btn" onclick="backToMain()">
+                    <span class="text-2xl">‹</span>
+                </div>
+                <a href="Process.html" class="mobile-sub-item">Admission Process</a>
+                <a href="Admission.html" class="mobile-sub-item">Apply to Sainagel</a>
+            </div>
+            
+            <!-- Pane 4: Academic Sub-menu -->
+            <div class="menu-pane" id="academic-pane">
+                <div class="back-btn" onclick="backToMain()">
+                    <span class="text-2xl">‹</span>
+                </div>
+                <a href="Fondation.html" class="mobile-sub-item">Foundation</a>
+                <a href="Nursery.html" class="mobile-sub-item">Nursery</a>
+                <a href="Primary.html" class="mobile-sub-item">Primary</a>
+                <a href="Junior Secondary.html" class="mobile-sub-item">Secondary</a>
+            </div>
+            </section>
+
+    <!-- Page Header -->
+    <section class="bg-blue-900 py-20">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <h1 class="text-4xl md:text-5xl font-bold text-white mb-4">Our Story & Mission</h1>
+            <p class="text-blue-200 text-lg max-w-2xl mx-auto">Nurturing the next generation of leaders in Bwari, Abuja since 2005.</p>
+        </div>
+    </section>
+
+    <!-- Mission & Vision Section -->
+    <section class="py-16 -mt-10">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-white p-10 rounded-2xl shadow-lg border-t-4 border-yellow-500">
+                    <div class="text-yellow-500 mb-4"><i class="fas fa-eye text-3xl"></i></div>
+                    <h2 class="text-2xl font-bold mb-4">Our Vision</h2>
+                    <p class="text-gray-600 leading-relaxed">To be a leading center of educational excellence, producing God-fearing, disciplined, and intellectually vibrant global citizens who are ready to impact their world positively.</p>
+                </div>
+                <div class="bg-white p-10 rounded-2xl shadow-lg border-t-4 border-blue-600">
+                    <div class="text-blue-600 mb-4"><i class="fas fa-bullseye text-3xl"></i></div>
+                    <h2 class="text-2xl font-bold mb-4">Our Mission</h2>
+                    <p class="text-gray-600 leading-relaxed">To provide a conducive learning environment that fosters academic brilliance, moral integrity, and the development of vocational skills through modern technology and dedicated mentorship.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Detailed History Section -->
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 mb-10 md:mb-0">
+                <img src="https://images.unsplash.com/photo-1544717297-fa15c390fe47?auto=format&fit=crop&q=80&w=1000" alt="Students learning" class="rounded-2xl shadow-2xl w-11/12">
+            </div>
+            <div class="md:w-1/2 md:pl-12">
+                <h2 class="text-3xl font-bold mb-6 text-blue-900">A Legacy of Excellence</h2>
+                <p class="text-gray-600 mb-6 leading-relaxed">
+                    Founded over two decades ago in the heart of Bwari, St. Angel's Academy began with a simple goal: to provide quality education that was accessible yet world-standard. What started as a small primary school has grown into a prestigious K-12 institution.
+                </p>
+                <p class="text-gray-600 mb-8 leading-relaxed">
+                    We believe that every child is an "Angel" with hidden potentials. Our curriculum combines the Nigerian National Curriculum with international best practices, ensuring our students are competitive anywhere in the world.
+                </p>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="flex items-center space-x-2">
+                        <i class="fas fa-check-circle text-green-500"></i>
+                        <span class="font-medium text-gray-700">WASSCE Accredited</span>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <i class="fas fa-check-circle text-green-500"></i>
+                        <span class="font-medium text-gray-700">NECO Center</span>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <i class="fas fa-check-circle text-green-500"></i>
+                        <span class="font-medium text-gray-700">ICT Integrated</span>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <i class="fas fa-check-circle text-green-500"></i>
+                        <span class="font-medium text-gray-700">British Council Partner</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Leadership Section -->
+    <section class="py-20 bg-gray-100">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <h2 class="text-3xl font-bold mb-16">Meet Our Leadership</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-12">
+                <!-- Leader 1 -->
+                <div class="group">
+                    <div class="w-48 h-48 mx-auto mb-6 overflow-hidden rounded-full border-4 border-white shadow-lg">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=400" alt="Principal" class="w-full h-full object-cover group-hover:scale-110 transition duration-300">
+                    </div>
+                    <h3 class="text-xl font-bold">Dr. Grace Okojie</h3>
+                    <p class="text-blue-600 font-medium">School Principal</p>
+                </div>
+                <!-- Leader 2 -->
+                <div class="group">
+                    <div class="w-48 h-48 mx-auto mb-6 overflow-hidden rounded-full border-4 border-white shadow-lg">
+                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80&w=400" alt="Proprietor" class="w-full h-full object-cover group-hover:scale-110 transition duration-300">
+                    </div>
+                    <h3 class="text-xl font-bold">Barr. Samuel Okoro</h3>
+                    <p class="text-blue-600 font-medium">Chairman, Board of Governors</p>
+                </div>
+                <!-- Leader 3 -->
+                <div class="group">
+                    <div class="w-48 h-48 mx-auto mb-6 overflow-hidden rounded-full border-4 border-white shadow-lg">
+                        <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&q=80&w=400" alt="VP Academics" class="w-full h-full object-cover group-hover:scale-110 transition duration-300">
+                    </div>
+                    <h3 class="text-xl font-bold">Mrs. Linda Yusuf</h3>
+                    <p class="text-blue-600 font-medium">VP, Academics</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Core Values Section -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-gray-900 tracking-tight">The Pillars of Our Institution</h2>
+                <p class="mt-4 text-gray-600 max-w-2xl mx-auto text-lg">Beyond academics, we focus on the core values that define the character of a St. Angel's student.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Value 1: Integrity -->
+                <div class="group bg-gray-50 p-8 rounded-2xl border border-gray-100 hover:bg-blue-900 transition-all duration-300">
+                    <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-lg flex items-center justify-center mb-6 group-hover:bg-blue-800 group-hover:text-white transition-colors">
+                        <i class="fas fa-hand-holding-heart text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 group-hover:text-white mb-3">Integrity</h3>
+                    <p class="text-gray-600 group-hover:text-blue-100 text-sm leading-relaxed">We uphold the highest moral standards in everything we do, fostering honesty and transparency.</p>
+                </div>
+
+                <!-- Value 2: Discipline -->
+                <div class="group bg-gray-50 p-8 rounded-2xl border border-gray-100 hover:bg-blue-900 transition-all duration-300">
+                    <div class="w-12 h-12 bg-yellow-100 text-yellow-600 rounded-lg flex items-center justify-center mb-6 group-hover:bg-yellow-500 group-hover:text-white transition-colors">
+                        <i class="fas fa-gavel text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 group-hover:text-white mb-3">Discipline</h3>
+                    <p class="text-gray-600 group-hover:text-blue-100 text-sm leading-relaxed">Our students learn the value of self-control and respect for rules as the foundation of success.</p>
+                </div>
+
+                <!-- Value 3: Innovation -->
+                <div class="group bg-gray-50 p-8 rounded-2xl border border-gray-100 hover:bg-blue-900 transition-all duration-300">
+                    <div class="w-12 h-12 bg-green-100 text-green-600 rounded-lg flex items-center justify-center mb-6 group-hover:bg-green-600 group-hover:text-white transition-colors">
+                        <i class="fas fa-lightbulb text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 group-hover:text-white mb-3">Innovation</h3>
+                    <p class="text-gray-600 group-hover:text-blue-100 text-sm leading-relaxed">We encourage creative thinking and the use of technology to solve real-world problems.</p>
+                </div>
+
+                <!-- Value 4: Community -->
+                <div class="group bg-gray-50 p-8 rounded-2xl border border-gray-100 hover:bg-blue-900 transition-all duration-300">
+                    <div class="w-12 h-12 bg-purple-100 text-purple-600 rounded-lg flex items-center justify-center mb-6 group-hover:bg-purple-600 group-hover:text-white transition-colors">
+                        <i class="fas fa-users text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 group-hover:text-white mb-3">Community</h3>
+                    <p class="text-gray-600 group-hover:text-blue-100 text-sm leading-relaxed">Building strong bonds between teachers, students, and parents for a supportive environment.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ CTA Section (Optional but helpful) -->
+    <section class="py-12 bg-blue-50 border-y border-blue-100">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between space-y-6 md:space-y-0">
+            <div class="flex items-center space-x-4">
+                <div class="bg-blue-600 p-3 rounded-full text-white">
+                    <i class="fas fa-question-circle text-2xl"></i>
+                </div>
+                <div>
+                    <h4 class="text-xl font-bold text-blue-900">Have more questions about us?</h4>
+                    <p class="text-blue-700">Check our FAQ or talk to our admissions office.</p>
+                </div>
+            </div>
+            <a href="#" class="inline-flex items-center text-blue-900 font-bold border-2 border-blue-900 px-6 py-2 rounded-lg hover:bg-blue-900 hover:text-white transition-all">
+                Learn More <i class="fas fa-arrow-right ml-2"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer (Same as Home) -->
+    <footer class="bg-gray-900 text-white py-10">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="text-gray-500">&copy; 2026 St. Angel's Academy. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        const overlay = document.getElementById('mobile-overlay');
+        const slider = document.getElementById('nav-slider');
+        const openBtn = document.getElementById('open-btn');
+        const closeBtn = document.getElementById('close-btn');
+
+        // Main Menu -> Sub Menu
+        function openSubMenu(paneId) {
+            // Move slider to left
+            slider.style.transform = 'translateX(-100%)';
+            
+            // Hide all sub-panes first
+            document.querySelectorAll('.menu-pane').forEach(p => {
+                if(p.id !== 'main-pane') p.style.display = 'none';
+            });
+            
+            // Show current sub-pane
+            document.getElementById(paneId).style.display = 'block';
+        }
+
+        // Sub Menu -> Main Menu
+        function backToMain() {
+            slider.style.transform = 'translateX(0%)';
+        }
+
+        // Open Overlay
+        openBtn.addEventListener('click', () => {
+            overlay.style.display = 'flex';
+            document.body.style.overflow = 'hidden'; // Prevent scroll
+            slider.style.transform = 'translateX(0%)'; // Reset position
+        });
+
+        // Close Overlay
+        closeBtn.addEventListener('click', () => {
+            overlay.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        });
+
+        // Handle item clicks to close menu
+        document.querySelectorAll('.mobile-sub-item').forEach(item => {
+            item.addEventListener('click', () => {
+                overlay.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            });
+        });
+    </script>
+
+
+</body>
+</html>

@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>St. Angel's Academy | Excellence in Education</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+         body {
+            scroll-behavior: smooth;
+        }
+        .display-font {
+            font-family: 'Fredoka', sans-serif;
+        }
+        
+        /* Desktop Navigation Styles */
+        .nav-link {
+            color: #003399;
+            font-weight: 700;
+            font-size: 0.95rem;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .nav-link:hover {
+            color: #dc2626;
+        }
+
+        .dropdown-group { position: relative; }
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: white;
+            min-width: 200px;
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            padding: 12px 0;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: all 0.2s ease;
+            z-index: 100;
+            border: 1px solid #f1f5f9;
+        }
+        .dropdown-group:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        .dropdown-item {
+            display: block;
+            padding: 8px 20px;
+            color: #475569;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .header-border {
+            border-bottom: 1px solid #e5e7eb;
+            margin-top: 1rem;
+        }
+
+        /* Full Screen Mobile Menu (Matches image_7e613b, image_7e6067) */
+        #mobile-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #1a1a1a; /* Dark charcoal like reference */
+            z-index: 9999;
+            display: none; /* Controlled by JS */
+            flex-direction: column;
+            color: white;
+            overflow: hidden;
+        }
+
+        .mobile-nav-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .menu-pane {
+            min-width: 100%;
+            height: 100%;
+            padding: 2rem 1.5rem;
+            overflow-y: auto;
+        }
+
+        .mobile-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 0;
+            border-bottom: 1px solid #333;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-size: 1.1rem;
+            color: #ffffff;
+            cursor: pointer;
+        }
+
+        .mobile-sub-item {
+            display: block;
+            padding: 1.25rem 0;
+            border-bottom: 1px solid #333;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.95rem;
+            color: #cccccc;
+        }
+
+        .back-btn {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding-bottom: 2rem;
+            cursor: pointer;
+            color: #888;
+        }
+
+        /* Hamburger lines (Image 7f584a) */
+        .hamburger-line {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background-color: #000;
+            margin: 4px 0;
+        }
+
+        .btn-hover {
+            transition: all 0.3s ease;
+        }
+        .btn-hover:hover {
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body class="bg-white text-slate-800">
+
+    <section class="bg-white pt-6 pb-2 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-end">
+                <div class="flex flex-col mb-4 md:mb-0">
+                    <div class="flex items-center gap-3 mb-1"></div>
+                    <h1 class="text-[1.1rem] text-slate-800 font-extrabold text-10xl md:text-3xl bg-white">Sainagel School</h1>
+                </div>
+                
+                <nav class="hidden md:flex space-x-8 pb-1">
+                    <a href="index.html" class="nav-link">Home</a>
+
+                        <div class="dropdown-group">
+                        <button class="nav-link">About Us <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></button>
+                        <div class="dropdown-menu">
+                            <a href="About.html" class="dropdown-item">About the school</a>
+                            <a href="#" class="dropdown-item">Our Facilities</a>
+                        </div>
+                        </div>
+
+                        <div class="dropdown-group">
+                        <button class="nav-link">Admissions <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></button>
+                        <div class="dropdown-menu">
+                            <a href="Process.html" class="dropdown-item">Admission Process</a>
+                            <a href="Admission.html" class="dropdown-item">Apply to Sainagel</a>
+                        </div>
+                        </div>
+
+                        <div class="dropdown-group">
+                        <button class="nav-link">Academics <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></button>
+                        <div class="dropdown-menu">
+                            <a href="Fondation.html" class="dropdown-item">Foundation</a>
+                            <a href="Nursery.html" class="dropdown-item">Nursery</a>
+                            <a href="Primary.html" class="dropdown-item">Primary</a>
+                            <a href="Junior Secondary.html" class="dropdown-item">Secondary</a>
+                        </div>
+                    </div>
+                    <a href="Contact1.html" class="nav-link">Contact</a>
+                </nav>
+
+                <!-- Hamburger (Image 7f584a style) -->
+                <button class="md:hidden absolute right-6 top-10 p-2" id="open-btn">
+                    <span class="hamburger-line"></span>
+                    <span class="hamburger-line"></span>
+                    <span class="hamburger-line"></span>
+                </button>
+            </div>
+            <div class="header-border"></div>
+        </div>
+    </section>
+
+    <!-- FULL SCREEN MOBILE OVERLAY (The core request) -->
+     <section>
+    <div id="mobile-overlay">
+        <!-- Close button at the top right -->
+        <div class="flex justify-end p-8">
+            <button id="close-btn" class="text-white text-3xl">&times;</button>
+        </div>
+
+        <div class="mobile-nav-container" id="nav-slider">
+            <!-- Pane 1: Main Menu (Matches image_7e613b) -->
+            <div class="menu-pane" id="main-pane">
+                <div class="mobile-item">Home</div>
+                <div class="mobile-item" onclick="openSubMenu('about-pane')">About Us <span class="text-gray-500 font-light">›</span></div>
+                <div class="mobile-item" onclick="openSubMenu('admission-pane')">Admissions <span class="text-gray-500 font-light">›</span></div>
+                <div class="mobile-item" onclick="openSubMenu('academic-pane')">Academics <span class="text-gray-500 font-light">›</span></div>
+                <div class="mobile-item">Contact</div>
+            </div>
+
+            
+            <!-- Pane 2: About Us Sub-menu (Matches image_7e6067) -->
+            <div class="menu-pane" id="about-pane">
+                <div class="back-btn" onclick="backToMain()">
+                    <span class="text-2xl">‹</span>
+                </div>
+                <a href="About.html" class="mobile-sub-item">About the school</a>
+                <a href="#" class="mobile-sub-item">Our Facilities</a>
+            </div>
+
+            <!-- Pane 3: Admissions Sub-menu (Matches image_7e6067) -->
+            <div class="menu-pane" id="admission-pane">
+                <div class="back-btn" onclick="backToMain()">
+                    <span class="text-2xl">‹</span>
+                </div>
+                <a href="Process.html" class="mobile-sub-item">Admission Process</a>
+                <a href="Admission.html" class="mobile-sub-item">Apply to Sainagel</a>
+            </div>
+            
+            <!-- Pane 4: Academic Sub-menu -->
+            <div class="menu-pane" id="academic-pane">
+                <div class="back-btn" onclick="backToMain()">
+                    <span class="text-2xl">‹</span>
+                </div>
+                <a href="Fondation.html" class="mobile-sub-item">Foundation</a>
+                <a href="Nursery.html" class="mobile-sub-item">Nursery</a>
+                <a href="Primary.html" class="mobile-sub-item">Primary</a>
+                <a href="Junior Secondary.html" class="mobile-sub-item">Secondary</a>
+            </div>
+            </section>
+
+            <section>
+    <!-- Hero Section -->  
+        <!-- Optional: Background Image Placeholder (matching the top-left text in original image) -->
+    <div class="relative bg-blue-900 h-[600px] flex items-center text-white">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1523050853064-8521a3998319?auto=format&fit=crop&q=80&w=2000" 
+                 alt="School Building" class="w-full h-full object-cover opacity-30">
+        </div>
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <marquee behaviour="alternate" scrollment="10" direction="right"><h1 class="font-extrabold text-3xl md:text-5xl">WELCOME TO SAINAGEL</h1></marquee>
+            <h4 class="text-1xl md:text-5xl font-extrabold mb-6">Empowering Minds,<br><span class="text-yellow-400">Shaping Futures.</span></h4>
+            <p class="text-lg md:text-xl mb-8 max-w-2xl text-gray-200">Providing a world-class education that nurtures creativity, critical thinking, and character in every student.</p>
+            <div class="flex space-x-4">
+                <a href="Admission.html" class="bg-yellow-500 text-blue-900 px-8 py-3 rounded-lg font-bold hover:bg-yellow-400">Apply Now</a>
+                <a href="#" class="border-2 border-white px-8 py-3 rounded-lg font-bold hover:bg-white hover:text-blue-900 transition">Virtual Tour</a>
+            </div>
+        </div>
+    </div>
+
+        <!-- Subtle Gradient Background Overlay for depth -->
+        <div class="absolute inset-0 bg-gradient-to-br from-blue-900/20 to-transparent pointer-events-none"></div>
+
+    <!-- Features Section -->
+    <div class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-gray-900">Why Choose Us?</h2>
+                <div class="w-20 h-1 bg-blue-600 mx-auto mt-4"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                <!-- Feature 1 -->
+                <div class="p-8 border rounded-xl hover:shadow-xl transition text-center">
+                    <div class="w-16 h-16 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-graduation-cap text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Academic Excellence</h3>
+                    <p class="text-gray-600">Consistently ranked among the top schools for national examinations and global competitions.</p>
+                </div>
+                <!-- Feature 2 -->
+                <div class="p-8 border rounded-xl hover:shadow-xl transition text-center">
+                    <div class="w-16 h-16 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-microscope text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Modern Facilities</h3>
+                    <p class="text-gray-600">State-of-the-art labs, libraries, and sports complexes designed for holistic development.</p>
+                </div>
+                <!-- Feature 3 -->
+                <div class="p-8 border rounded-xl hover:shadow-xl transition text-center">
+                    <div class="w-16 h-16 bg-purple-100 text-purple-600 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-users text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Excellent Facilities</h3>
+                    <p class="text-gray-600">Our educators are mentors dedicated to unlocking the potential of every single child.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    </section>
+
+    <!-- Stats Section -->
+    <section class="bg-blue-800 py-16 text-white">
+        <div class="max-w-7xl mx-auto px-4 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+            <div>
+                <div class="text-4xl font-bold mb-2">1,200+</div>
+                <div class="text-blue-200">Students</div>
+            </div>
+            <div>
+                <div class="text-4xl font-bold mb-2">85</div>
+                <div class="text-blue-200">Expert Teachers</div>
+            </div>
+            <div>
+                <div class="text-4xl font-bold mb-2">15+</div>
+                <div class="text-blue-200">Sports Clubs</div>
+            </div>
+            <div>
+                <div class="text-4xl font-bold mb-2">99%</div>
+                <div class="text-blue-200">Pass Rate</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-gray-900">What Our Parents Say</h2>
+                <div class="w-20 h-1 bg-blue-600 mx-auto mt-4"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border-l-4 border-blue-600">
+                    <p class="text-gray-600 italic mb-6">"Choosing St. Angel's was the best decision for our daughter. The balance between academic rigor and emotional support is truly unique."</p>
+                    <div class="flex items-center">
+                        <div class="ml-3">
+                            <p class="font-bold text-gray-900">Mrs. Adewale</p>
+                            <p class="text-sm text-gray-500">Parent of Grade 4 Student</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Testimonial 2 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border-l-4 border-blue-600">
+                    <p class="text-gray-600 italic mb-6">"The focus on technology and innovation prepared my son for his university transition perfectly. The teachers here really care."</p>
+                    <div class="flex items-center">
+                        <div class="ml-3">
+                            <p class="font-bold text-gray-900">Dr. Ibrahim</p>
+                            <p class="text-sm text-gray-500">Parent of Alumnus</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final Call to Action / Newsletter -->
+    <section class="py-16 bg-blue-900 overflow-hidden relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="bg-blue-800 rounded-3xl p-8 md:p-16 flex flex-col md:flex-row items-center justify-between">
+                <div class="mb-8 md:mb-0 md:mr-8 text-center md:text-left">
+                    <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Ready to join our community?</h2>
+                    <p class="text-blue-100 text-lg">Download our 2026 prospectus or book a school tour today.</p>
+                </div>
+                <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
+                    <a href="#" class="bg-white text-blue-900 px-8 py-4 rounded-xl font-bold hover:bg-gray-100 text-center transition">Download Brochure</a>
+                    <a href="#" class="bg-yellow-500 text-blue-900 px-8 py-4 rounded-xl font-bold hover:bg-yellow-400 text-center transition">Book a Visit</a>
+                </div>
+            </div>
+        </div>
+        <!-- Decorative Circle -->
+        <div class="absolute top-0 right-0 -mr-20 -mt-20 w-64 h-64 bg-blue-700 rounded-full opacity-50"></div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <h2 class="text-2xl font-bold mb-4">St. Angel's Academy</h2>
+            <p class="text-gray-400 mb-6">Bwari, Abuja, Nigeria</p>
+            <div class="flex justify-center space-x-6 mb-8">
+                <a href="#" class="hover:text-blue-400"><i class="fab fa-facebook-f text-xl"></i></a>
+                <a href="#" class="hover:text-blue-400"><i class="fab fa-instagram text-xl"></i></a>
+                <a href="#" class="hover:text-blue-400"><i class="fab fa-twitter text-xl"></i></a>
+            </div>
+            <p class="text-sm text-gray-500">&copy; 2026 St. Angel's Academy. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        const overlay = document.getElementById('mobile-overlay');
+        const slider = document.getElementById('nav-slider');
+        const openBtn = document.getElementById('open-btn');
+        const closeBtn = document.getElementById('close-btn');
+
+        // Main Menu -> Sub Menu
+        function openSubMenu(paneId) {
+            // Move slider to left
+            slider.style.transform = 'translateX(-100%)';
+            
+            // Hide all sub-panes first
+            document.querySelectorAll('.menu-pane').forEach(p => {
+                if(p.id !== 'main-pane') p.style.display = 'none';
+            });
+            
+            // Show current sub-pane
+            document.getElementById(paneId).style.display = 'block';
+        }
+
+        // Sub Menu -> Main Menu
+        function backToMain() {
+            slider.style.transform = 'translateX(0%)';
+        }
+
+        // Open Overlay
+        openBtn.addEventListener('click', () => {
+            overlay.style.display = 'flex';
+            document.body.style.overflow = 'hidden'; // Prevent scroll
+            slider.style.transform = 'translateX(0%)'; // Reset position
+        });
+
+        // Close Overlay
+        closeBtn.addEventListener('click', () => {
+            overlay.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        });
+
+        // Handle item clicks to close menu
+        document.querySelectorAll('.mobile-sub-item').forEach(item => {
+            item.addEventListener('click', () => {
+                overlay.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            });
+        });
+    </script>
+
+</body>
+</html>

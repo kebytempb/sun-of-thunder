@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            scroll-behavior: smooth;
+        }
+        .display-font {
+            font-family: 'Fredoka', sans-serif;
+        }
+        
+        /* Desktop Navigation Styles */
+        .nav-link {
+            color: #003399;
+            font-weight: 700;
+            font-size: 0.95rem;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .nav-link:hover {
+            color: #dc2626;
+        }
+
+        .dropdown-group { position: relative; }
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: white;
+            min-width: 200px;
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            padding: 12px 0;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: all 0.2s ease;
+            z-index: 100;
+            border: 1px solid #f1f5f9;
+        }
+        .dropdown-group:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        .dropdown-item {
+            display: block;
+            padding: 8px 20px;
+            color: #475569;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .header-border {
+            border-bottom: 1px solid #e5e7eb;
+            margin-top: 1rem;
+        }
+
+        /* Full Screen Mobile Menu (Matches image_7e613b, image_7e6067) */
+        #mobile-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #1a1a1a; /* Dark charcoal like reference */
+            z-index: 9999;
+            display: none; /* Controlled by JS */
+            flex-direction: column;
+            color: white;
+            overflow: hidden;
+        }
+
+        .mobile-nav-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .menu-pane {
+            min-width: 100%;
+            height: 100%;
+            padding: 2rem 1.5rem;
+            overflow-y: auto;
+        }
+
+        .mobile-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 0;
+            border-bottom: 1px solid #333;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-size: 1.1rem;
+            color: #ffffff;
+            cursor: pointer;
+        }
+
+        .mobile-sub-item {
+            display: block;
+            padding: 1.25rem 0;
+            border-bottom: 1px solid #333;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.95rem;
+            color: #cccccc;
+        }
+
+        .back-btn {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding-bottom: 2rem;
+            cursor: pointer;
+            color: #888;
+        }
+
+        /* Hamburger lines (Image 7f584a) */
+        .hamburger-line {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background-color: #000;
+            margin: 4px 0;
+        }
+
+        .btn-hover {
+            transition: all 0.3s ease;
+        }
+        .btn-hover:hover {
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans">
+
+<section class="bg-white pt-6 pb-2 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-end">
+                <div class="flex flex-col mb-4 md:mb-0">
+                    <div class="flex items-center gap-3 mb-1"></div>
+                    <h1 class="text-[1.1rem] text-slate-800 font-extrabold text-10xl md:text-3xl bg-white">Sainagel School</h1>
+                </div>
+                
+                <nav class="hidden md:flex space-x-8 pb-1">
+                    <a href="index.html" class="nav-link">Home</a>
+
+                        <div class="dropdown-group">
+                        <button class="nav-link">About Us <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></button>
+                        <div class="dropdown-menu">
+                            <a href="About.html" class="dropdown-item">About the school</a>
+                            <a href="#" class="dropdown-item">Our Facilities</a>
+                        </div>
+                        </div>
+
+                        <div class="dropdown-group">
+                        <button class="nav-link">Admissions <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></button>
+                        <div class="dropdown-menu">
+                            <a href="Process.html" class="dropdown-item">Admission Process</a>
+                            <a href="Admission.html" class="dropdown-item">Apply to Sainagel</a>
+                        </div>
+                        </div>
+
+                        <div class="dropdown-group">
+                        <button class="nav-link">Academics <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></button>
+                        <div class="dropdown-menu">
+                            <a href="Fondation.html" class="dropdown-item">Foundation</a>
+                            <a href="Nursery.html" class="dropdown-item">Nursery</a>
+                            <a href="Primary.html" class="dropdown-item">Primary</a>
+                            <a href="Junior Secondary.html" class="dropdown-item">Secondary</a>
+                        </div>
+                    </div>
+                    <a href="Contact1.html" class="nav-link">Contact</a>
+                </nav>
+
+                <!-- Hamburger (Image 7f584a style) -->
+                <button class="md:hidden absolute right-6 top-10 p-2" id="open-btn">
+                    <span class="hamburger-line"></span>
+                    <span class="hamburger-line"></span>
+                    <span class="hamburger-line"></span>
+                </button>
+            </div>
+            <div class="header-border"></div>
+        </div>
+    </section>
+
+    <!-- FULL SCREEN MOBILE OVERLAY (The core request) -->
+     <section>
+    <div id="mobile-overlay">
+        <!-- Close button at the top right -->
+        <div class="flex justify-end p-8">
+            <button id="close-btn" class="text-white text-3xl">&times;</button>
+        </div>
+
+        <div class="mobile-nav-container" id="nav-slider">
+            <!-- Pane 1: Main Menu (Matches image_7e613b) -->
+            <div class="menu-pane" id="main-pane">
+                <div class="mobile-item">Home</div>
+                <div class="mobile-item" onclick="openSubMenu('about-pane')">About Us <span class="text-gray-500 font-light">›</span></div>
+                <div class="mobile-item" onclick="openSubMenu('admission-pane')">Admissions <span class="text-gray-500 font-light">›</span></div>
+                <div class="mobile-item" onclick="openSubMenu('academic-pane')">Academics <span class="text-gray-500 font-light">›</span></div>
+                <div class="mobile-item">Contact</div>
+            </div>
+
+            
+            <!-- Pane 2: About Us Sub-menu (Matches image_7e6067) -->
+            <div class="menu-pane" id="about-pane">
+                <div class="back-btn" onclick="backToMain()">
+                    <span class="text-2xl">‹</span>
+                </div>
+                <a href="About.html" class="mobile-sub-item">About the school</a>
+                <a href="#" class="mobile-sub-item">Our Facilities</a>
+            </div>
+
+            <!-- Pane 3: Admissions Sub-menu (Matches image_7e6067) -->
+            <div class="menu-pane" id="admission-pane">
+                <div class="back-btn" onclick="backToMain()">
+                    <span class="text-2xl">‹</span>
+                </div>
+                <a href="Process.html" class="mobile-sub-item">Admission Process</a>
+                <a href="Admission.html" class="mobile-sub-item">Apply to Sainagel</a>
+            </div>
+            
+            <!-- Pane 4: Academic Sub-menu -->
+            <div class="menu-pane" id="academic-pane">
+                <div class="back-btn" onclick="backToMain()">
+                    <span class="text-2xl">‹</span>
+                </div>
+                <a href="Fondation.html" class="mobile-sub-item">Foundation</a>
+                <a href="Nursery.html" class="mobile-sub-item">Nursery</a>
+                <a href="Primary.html" class="mobile-sub-item">Primary</a>
+                <a href="Junior Secondary.html" class="mobile-sub-item">Secondary</a>
+            </div>
+            </section>
+
+   <!-- Banner Section -->
+  <!-- Referencing image_2aeca2.png for the background texture -->
+  <section class="relative w-full h-64 bg-cover bg-center flex items-center" style="background-image: url('image_2aeca2.png');">
+    <!-- Dark overlay to match the image tint -->
+    <div class="absolute inset-0 bg-blue-950/80 backdrop-blur-[2px]"></div>
+    
+    <div class="max-w-7xl mx-auto w-full px-6 relative z-10">
+      <h1 class="text-blue-900 text-5xl font-bold opacity-80">
+        Admission Process
+      </h1>
+    </div>
+  </section>
+
+  <section class="max-w-5xl mx-auto py-16 px-4">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl font-extrabold text-gray-900 sm:text-4xl">Admission Process</h2>
+            <p class="mt-4 text-lg text-gray-600">Follow these simple steps to secure your enrollment for the 2026 academic year.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+            
+            <!-- Step 1 -->
+            <div class="relative flex flex-col items-center text-center">
+                <div class="flex items-center justify-center w-16 h-16 bg-blue-600 text-white rounded-full text-xl font-bold mb-4 shadow-lg ring-4 ring-blue-100">
+                    1
+                </div>
+                <h3 class="text-xl font-semibold text-gray-800">Online Inquiry</h3>
+                <p class="mt-2 text-sm text-gray-500">Fill out the digital interest form to receive our latest prospectus and program details.</p>
+                <!-- Connector Line (Visible on Desktop) -->
+                <div class="hidden md:block absolute top-8 left-[60%] w-full h-0.5 bg-gray-200"></div>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="relative flex flex-col items-center text-center">
+                <div class="flex items-center justify-center w-16 h-16 bg-blue-600 text-white rounded-full text-xl font-bold mb-4 shadow-lg ring-4 ring-blue-100">
+                    2
+                </div>
+                <h3 class="text-xl font-semibold text-gray-800">Documentation</h3>
+                <p class="mt-2 text-sm text-gray-500">Upload your academic transcripts, ID proof, and recommendation letters to our portal.</p>
+                <div class="hidden md:block absolute top-8 left-[60%] w-full h-0.5 bg-gray-200"></div>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="relative flex flex-col items-center text-center">
+                <div class="flex items-center justify-center w-16 h-16 bg-blue-600 text-white rounded-full text-xl font-bold mb-4 shadow-lg ring-4 ring-blue-100">
+                    3
+                </div>
+                <h3 class="text-xl font-semibold text-gray-800">Interview</h3>
+                <p class="mt-2 text-sm text-gray-500">Schedule a virtual or in-person meeting with our admissions committee.</p>
+                <div class="hidden md:block absolute top-8 left-[60%] w-full h-0.5 bg-gray-200"></div>
+            </div>
+
+            <!-- Step 4 -->
+            <div class="relative flex flex-col items-center text-center">
+                <div class="flex items-center justify-center w-16 h-16 bg-green-500 text-white rounded-full text-xl font-bold mb-4 shadow-lg ring-4 ring-green-100">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" />
+                    </svg>
+                </div>
+                <h3 class="text-xl font-semibold text-gray-800">Enrollment</h3>
+                <p class="mt-2 text-sm text-gray-500">Receive your offer letter, pay the registration fee, and welcome to the campus!</p>
+            </div>
+
+        </div>
+
+        <!-- Call to Action -->
+        <div class="mt-16 text-center">
+            <a href="Admission.html" class="inline-block bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-lg transition duration-300 ease-in-out transform hover:-translate-y-1">
+                Start Your Application
+            </a>
+        </div>
+    </section>
+
+    <script>
+        const overlay = document.getElementById('mobile-overlay');
+        const slider = document.getElementById('nav-slider');
+        const openBtn = document.getElementById('open-btn');
+        const closeBtn = document.getElementById('close-btn');
+
+        // Main Menu -> Sub Menu
+        function openSubMenu(paneId) {
+            // Move slider to left
+            slider.style.transform = 'translateX(-100%)';
+            
+            // Hide all sub-panes first
+            document.querySelectorAll('.menu-pane').forEach(p => {
+                if(p.id !== 'main-pane') p.style.display = 'none';
+            });
+            
+            // Show current sub-pane
+            document.getElementById(paneId).style.display = 'block';
+        }
+
+        // Sub Menu -> Main Menu
+        function backToMain() {
+            slider.style.transform = 'translateX(0%)';
+        }
+
+        // Open Overlay
+        openBtn.addEventListener('click', () => {
+            overlay.style.display = 'flex';
+            document.body.style.overflow = 'hidden'; // Prevent scroll
+            slider.style.transform = 'translateX(0%)'; // Reset position
+        });
+
+        // Close Overlay
+        closeBtn.addEventListener('click', () => {
+            overlay.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        });
+
+        // Handle item clicks to close menu
+        document.querySelectorAll('.mobile-sub-item').forEach(item => {
+            item.addEventListener('click', () => {
+                overlay.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            });
+        });
+    </script>
+
+</body>
+</html>
